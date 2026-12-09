@@ -1,0 +1,13 @@
+CACHE MANIFEST
+# Version 1.0.1
+
+CACHE:
+index.html
+styles.css
+app.js
+config.js
+apple-touch-icon.png
+favicon.png
+
+NETWORK:
+*

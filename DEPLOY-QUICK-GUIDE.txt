@@ -1,0 +1,15 @@
+DAILY INTELLIGENCE - PUBBLICAZIONE IN 5 MINUTI
+
+1) Apri github.com dal PC e accedi.
+2) Premi New repository.
+3) Nome: daily-intelligence
+4) Seleziona Public e Create repository.
+5) Premi “uploading an existing file”.
+6) Trascina TUTTI i file di questa cartella, quindi Commit changes.
+7) Vai in Settings > Pages.
+8) Source: Deploy from a branch.
+9) Branch: main / (root), quindi Save.
+10) Apri l’indirizzo indicato da GitHub Pages sull’iPad.
+11) Safari > Condividi > Aggiungi a Home.
+
+Per vedere subito la grafica senza dati live, aggiungi /?demo=1 alla fine dell’indirizzo.

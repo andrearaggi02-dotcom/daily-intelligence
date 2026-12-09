@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="it" manifest="dashboard.appcache">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Daily Intel">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#07111f">
+  <title>Daily Intelligence</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="portraitNotice" class="portrait-notice" aria-hidden="true">
+    <div class="rotate-device">
+      <div class="rotate-icon">↻</div>
+      <strong>Ruota l’iPad</strong>
+      <span>La dashboard è progettata in orizzontale.</span>
+    </div>
+  </div>
+
+  <main id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark">DI</div>
+        <div>
+          <div class="brand">DAILY INTELLIGENCE</div>
+          <div class="brand-subtitle">Personal information display</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div id="connectionBadge" class="connection-badge">
+          <span class="status-dot"></span>
+          <span id="connectionText">CONNESSO</span>
+        </div>
+        <div class="location-pill">
+          <span class="pin">●</span> MILANO
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-row">
+      <article class="clock-card panel panel-glow">
+        <div class="eyebrow">LOCAL TIME</div>
+        <div id="clock" class="clock">--:--</div>
+        <div id="fullDate" class="full-date">--</div>
+        <div class="clock-meta">
+          <span id="weekNumber">SETTIMANA --</span>
+          <span class="meta-separator">•</span>
+          <span id="dayProgress">GIORNATA --%</span>
+        </div>
+      </article>
+
+      <article class="weather-card panel">
+        <div class="weather-current">
+          <div>
+            <div class="eyebrow">WEATHER · MILANO</div>
+            <div class="weather-main-line">
+              <span id="weatherGlyph" class="weather-glyph">◌</span>
+              <span id="currentTemp" class="current-temp">--°</span>
+            </div>
+            <div id="weatherDescription" class="weather-description">Caricamento meteo…</div>
+            <div class="weather-details">
+              <span>Percepita <strong id="feelsLike">--°</strong></span>
+              <span>Min <strong id="todayMin">--°</strong></span>
+              <span>Max <strong id="todayMax">--°</strong></span>
+            </div>
+          </div>
+        </div>
+        <div id="weatherForecast" class="weather-forecast" aria-label="Previsioni meteo">
+          <div class="forecast-placeholder"></div>
+          <div class="forecast-placeholder"></div>
+          <div class="forecast-placeholder"></div>
+          <div class="forecast-placeholder"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel module football-module">
+        <div class="module-header">
+          <div>
+            <div class="module-index">01</div>
+            <div class="module-title">FOOTBALL CENTER</div>
+          </div>
+          <div id="footballDateLabel" class="module-tag">OGGI</div>
+        </div>
+        <div id="footballList" class="football-list">
+          <div class="loading-state"><span class="loading-ring"></span> Selezione delle partite…</div>
+        </div>
+      </article>
+
+      <article class="panel module markets-module">
+        <div class="module-header">
+          <div>
+            <div class="module-index">02</div>
+            <div class="module-title">GLOBAL MARKETS</div>
+          </div>
+          <div class="module-tag muted">RITARDATI</div>
+        </div>
+        <div id="marketList" class="market-list">
+          <div class="loading-state"><span class="loading-ring"></span> Aggiornamento mercati…</div>
+        </div>
+      </article>
+
+      <article class="panel module news-module">
+        <div class="module-header">
+          <div>
+            <div class="module-index">03</div>
+            <div class="module-title">DAILY BRIEFING</div>
+          </div>
+          <div id="newsSourceLabel" class="module-tag">ITALIA</div>
+        </div>
+        <div id="newsList" class="news-list">
+          <div class="loading-state"><span class="loading-ring"></span> Raccolta delle notizie…</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="bottom-grid">
+      <article id="countdownPanel" class="panel module countdown-module actionable" title="Tocca per personalizzare il countdown">
+        <div class="module-header compact">
+          <div>
+            <div class="module-index">04</div>
+            <div class="module-title">COUNTDOWN</div>
+          </div>
+          <button id="editCountdown" class="icon-button" type="button" aria-label="Modifica countdown">✎</button>
+        </div>
+        <div class="countdown-body">
+          <div class="countdown-event-wrap">
+            <div id="countdownEvent" class="countdown-event">PROSSIMO EVENTO</div>
+            <div id="countdownDate" class="countdown-date">--</div>
+          </div>
+          <div class="countdown-numbers">
+            <div class="count-unit"><strong id="countDays">--</strong><span>GIORNI</span></div>
+            <div class="count-divider">:</div>
+            <div class="count-unit"><strong id="countHours">--</strong><span>ORE</span></div>
+            <div class="count-divider">:</div>
+            <div class="count-unit"><strong id="countMinutes">--</strong><span>MIN</span></div>
+            <div class="count-divider">:</div>
+            <div class="count-unit"><strong id="countSeconds">--</strong><span>SEC</span></div>
+          </div>
+        </div>
+        <div id="upcomingEvents" class="upcoming-events"></div>
+      </article>
+
+      <article class="panel module astro-module">
+        <div class="module-header compact">
+          <div>
+            <div class="module-index">05</div>
+            <div class="module-title">SUN &amp; MOON</div>
+          </div>
+          <div class="module-tag muted">MILANO</div>
+        </div>
+        <div class="astro-body">
+          <div class="sun-section">
+            <div class="sun-visual">
+              <svg id="sunArcSvg" viewBox="0 0 360 112" role="img" aria-label="Percorso del sole">
+                <defs>
+                  <linearGradient id="arcGradient" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#ffb35a" stop-opacity=".35"></stop>
+                    <stop offset="50%" stop-color="#ffd26a" stop-opacity="1"></stop>
+                    <stop offset="100%" stop-color="#ff8e5a" stop-opacity=".35"></stop>
+                  </linearGradient>
+                </defs>
+                <path class="horizon-line" d="M16 98 H344"></path>
+                <path class="sun-arc-track" d="M22 98 Q180 -28 338 98"></path>
+                <path id="sunArcProgress" class="sun-arc-progress" d="M22 98 Q180 -28 338 98"></path>
+                <circle id="sunPosition" class="sun-position" cx="22" cy="98" r="8"></circle>
+              </svg>
+            </div>
+            <div class="sun-stats">
+              <div><span>ALBA</span><strong id="sunriseTime">--:--</strong></div>
+              <div><span>LUCE</span><strong id="daylightTime">--h --m</strong></div>
+              <div><span>TRAMONTO</span><strong id="sunsetTime">--:--</strong></div>
+            </div>
+          </div>
+          <div class="moon-section">
+            <canvas id="moonCanvas" width="84" height="84" aria-label="Fase lunare"></canvas>
+            <div class="moon-copy">
+              <div class="eyebrow">MOON PHASE</div>
+              <div id="moonPhaseName" class="moon-phase-name">--</div>
+              <div class="moon-meta"><span id="moonIllumination">--% illuminata</span></div>
+              <div class="moon-meta">Luna piena tra <strong id="nextFullMoon">-- giorni</strong></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer-bar">
+      <span id="lastUpdated">ULTIMO AGGIORNAMENTO: --</span>
+      <span class="footer-center">DATI LIVE · FALLBACK AUTOMATICO</span>
+      <span id="appVersion">V1.0 · IPAD EDITION</span>
+    </footer>
+  </main>
+
+  <div id="countdownModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">PERSONALIZZA</div>
+          <h2 id="modalTitle">Countdown</h2>
+        </div>
+        <button id="closeModal" class="modal-close" type="button" aria-label="Chiudi">×</button>
+      </div>
+      <label class="field-label" for="eventName">Nome evento</label>
+      <input id="eventName" class="text-field" type="text" maxlength="28" placeholder="Es. Vacanza a New York">
+      <label class="field-label" for="eventDate">Data e ora</label>
+      <input id="eventDate" class="text-field" type="datetime-local">
+      <div class="modal-actions">
+        <button id="resetCountdown" class="secondary-button" type="button">Usa eventi automatici</button>
+        <button id="saveCountdown" class="primary-button" type="button">Salva</button>
+      </div>
+      <div class="modal-note">L’evento resta solo su questo iPad.</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

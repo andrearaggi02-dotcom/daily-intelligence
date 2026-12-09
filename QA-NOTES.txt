@@ -1,0 +1,10 @@
+DAILY INTELLIGENCE - VERIFICA TECNICA
+
+- Layout verificato a 1024 x 768 pixel in orientamento orizzontale.
+- Tutti i moduli entrano in una schermata senza scorrimento.
+- JavaScript verificato sintatticamente con Node.js.
+- Codice scritto in sintassi ES5, senza async/await, arrow function o framework moderni.
+- Flex-gap non richiesto: sono presenti fallback specifici per Safari 10.
+- Modalità demo disponibile aggiungendo ?demo=1 all'indirizzo.
+- Cache locale prevista per gli ultimi dati meteo, calcio, mercati e notizie.
+- Countdown personalizzato salvato esclusivamente nel localStorage dell'iPad.
